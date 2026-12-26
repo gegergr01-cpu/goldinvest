@@ -200,7 +200,7 @@ export default async function ShopPage({
       ...p,
       title: tr?.title || p.title,
       slug: tr?.slug || p.slug,
-      categories: p.categories?.map(c => {
+      categories: p.categories?.map((c: any) => {
         const ctr = (c as any).translations?.[0];
         return {
           ...c,

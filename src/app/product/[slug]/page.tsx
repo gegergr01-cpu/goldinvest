@@ -317,7 +317,6 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
                         badge: primaryCat,
                         discount: rp.discountLabel || undefined,
                         stock: rp.stock,
-                        attributes: rp.attributes,
                       }}
                       badge={primaryCat}
                     />
