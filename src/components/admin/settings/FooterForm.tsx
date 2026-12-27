@@ -29,6 +29,14 @@ export default function FooterForm({ initialSettings }: { initialSettings: Recor
   const [footerNewsletterText, setFooterNewsletterText] = useState(initialSettings.FOOTER_NEWSLETTER_TEXT || 'Subscribe to our newsletter!');
   const [footerNewsletterPlaceholder, setFooterNewsletterPlaceholder] = useState(initialSettings.FOOTER_NEWSLETTER_PLACEHOLDER || 'Enter your email');
 
+  const [footerSocialFacebook, setFooterSocialFacebook] = useState(initialSettings.FOOTER_SOCIAL_FACEBOOK || '');
+  const [footerSocialTwitter, setFooterSocialTwitter] = useState(initialSettings.FOOTER_SOCIAL_TWITTER || '');
+  const [footerSocialInstagram, setFooterSocialInstagram] = useState(initialSettings.FOOTER_SOCIAL_INSTAGRAM || '');
+  const [footerSocialLinkedin, setFooterSocialLinkedin] = useState(initialSettings.FOOTER_SOCIAL_LINKEDIN || '');
+  const [footerSocialYoutube, setFooterSocialYoutube] = useState(initialSettings.FOOTER_SOCIAL_YOUTUBE || '');
+  const [footerSocialTiktok, setFooterSocialTiktok] = useState(initialSettings.FOOTER_SOCIAL_TIKTOK || '');
+  const [footerSocialTelegram, setFooterSocialTelegram] = useState(initialSettings.FOOTER_SOCIAL_TELEGRAM || '');
+
   const [showMediaModal, setShowMediaModal] = useState(false);
 
   const [footerColumns, setFooterColumns] = useState<{ title: string, links: { label: string, url: string }[] }[]>(() => {
@@ -65,6 +73,13 @@ export default function FooterForm({ initialSettings }: { initialSettings: Recor
       FOOTER_NEWSLETTER_TITLE: footerNewsletterTitle,
       FOOTER_NEWSLETTER_TEXT: footerNewsletterText,
       FOOTER_NEWSLETTER_PLACEHOLDER: footerNewsletterPlaceholder,
+      FOOTER_SOCIAL_FACEBOOK: footerSocialFacebook.trim(),
+      FOOTER_SOCIAL_TWITTER: footerSocialTwitter.trim(),
+      FOOTER_SOCIAL_INSTAGRAM: footerSocialInstagram.trim(),
+      FOOTER_SOCIAL_LINKEDIN: footerSocialLinkedin.trim(),
+      FOOTER_SOCIAL_YOUTUBE: footerSocialYoutube.trim(),
+      FOOTER_SOCIAL_TIKTOK: footerSocialTiktok.trim(),
+      FOOTER_SOCIAL_TELEGRAM: footerSocialTelegram.trim(),
       FOOTER_COLUMNS: JSON.stringify(footerColumns)
     });
 
@@ -180,6 +195,85 @@ export default function FooterForm({ initialSettings }: { initialSettings: Recor
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-2">{tSettings('newsletter_placeholder_label') || 'Input Placeholder'}</label>
               <input type="text" value={footerNewsletterPlaceholder} onChange={(e) => setFooterNewsletterPlaceholder(e.target.value)} className="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-blue-500" />
+            </div>
+          </div>
+        </div>
+
+        <div className="pt-6 border-t border-gray-100">
+          <h3 className="text-lg font-semibold text-gray-900 mb-1">Réseaux sociaux</h3>
+          <p className="text-xs text-gray-500 mb-4">
+            Renseignez l&apos;URL complète (ex: https://instagram.com/golayinvest). Laissez un champ vide pour masquer l&apos;icône correspondante dans le footer.
+          </p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1">Facebook</label>
+              <input
+                type="url"
+                value={footerSocialFacebook}
+                onChange={(e) => setFooterSocialFacebook(e.target.value)}
+                placeholder="https://facebook.com/..."
+                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-blue-500 text-sm"
+              />
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1">X (Twitter)</label>
+              <input
+                type="url"
+                value={footerSocialTwitter}
+                onChange={(e) => setFooterSocialTwitter(e.target.value)}
+                placeholder="https://x.com/..."
+                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-blue-500 text-sm"
+              />
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1">Instagram</label>
+              <input
+                type="url"
+                value={footerSocialInstagram}
+                onChange={(e) => setFooterSocialInstagram(e.target.value)}
+                placeholder="https://instagram.com/..."
+                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-blue-500 text-sm"
+              />
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1">LinkedIn</label>
+              <input
+                type="url"
+                value={footerSocialLinkedin}
+                onChange={(e) => setFooterSocialLinkedin(e.target.value)}
+                placeholder="https://linkedin.com/company/..."
+                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-blue-500 text-sm"
+              />
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1">YouTube</label>
+              <input
+                type="url"
+                value={footerSocialYoutube}
+                onChange={(e) => setFooterSocialYoutube(e.target.value)}
+                placeholder="https://youtube.com/@..."
+                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-blue-500 text-sm"
+              />
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1">TikTok</label>
+              <input
+                type="url"
+                value={footerSocialTiktok}
+                onChange={(e) => setFooterSocialTiktok(e.target.value)}
+                placeholder="https://tiktok.com/@..."
+                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-blue-500 text-sm"
+              />
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1">Telegram</label>
+              <input
+                type="url"
+                value={footerSocialTelegram}
+                onChange={(e) => setFooterSocialTelegram(e.target.value)}
+                placeholder="https://t.me/..."
+                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-blue-500 text-sm"
+              />
             </div>
           </div>
         </div>

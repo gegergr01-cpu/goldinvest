@@ -38,6 +38,9 @@ type StoreLayoutProps = {
     footerSocialTwitter: string;
     footerSocialInstagram: string;
     footerSocialLinkedin: string;
+    footerSocialYoutube?: string;
+    footerSocialTiktok?: string;
+    footerSocialTelegram?: string;
     footerColumns: Array<{ title: string, links: Array<{ label: string, url: string }> }>;
     categories?: Array<{ id: string, name: string, slug: string | null }>;
     footerLogoImage?: string;
@@ -155,6 +158,9 @@ export default function StoreLayout({ children, settings, userRole }: StoreLayou
         footerSocialTwitter={settings.footerSocialTwitter}
         footerSocialInstagram={settings.footerSocialInstagram}
         footerSocialLinkedin={settings.footerSocialLinkedin}
+        footerSocialYoutube={settings.footerSocialYoutube}
+        footerSocialTiktok={settings.footerSocialTiktok}
+        footerSocialTelegram={settings.footerSocialTelegram}
         footerColumns={settings.footerColumns}
         categories={settings.categories}
         footerLogoImage={settings.footerLogoImage}

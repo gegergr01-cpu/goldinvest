@@ -2,7 +2,7 @@ import { getTranslations, getLocale } from 'next-intl/server';
 import { getDashboardStats } from '@/actions/dashboard';
 import DashboardChart from '@/components/admin/DashboardChart';
 import Link from 'next/link';
-import prisma from '@/lib/prisma';
+import { getCachedSettings } from '@/lib/cache';
 import { formatPriceNumber, defaultCurrencyOptions } from '@/lib/formatPrice';
 
 export const dynamic = 'force-dynamic';
@@ -13,8 +13,7 @@ export default async function AdminDashboardPage() {
   const locale = await getLocale();
   const stats = await getDashboardStats();
 
-  const settingsDb = await prisma.setting.findMany();
-  const settingsMap = settingsDb.reduce((acc, s) => ({ ...acc, [s.key]: s.value }), {} as Record<string, string>);
+  const settingsMap = await getCachedSettings();
   
   const currencyOptions = {
     currencySymbol: settingsMap.currencySymbol || defaultCurrencyOptions.currencySymbol,
@@ -37,63 +36,43 @@ export default async function AdminDashboardPage() {
       </div>
 
       {/* KPI Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
         {/* Revenue */}
-        <div className="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
-          <div className="flex items-center justify-between mb-4">
-            <h3 className="text-sm font-medium text-gray-500 uppercase tracking-wider">{t('revenue')}</h3>
-            <div className="p-2 bg-green-50 rounded-lg">
-              <svg className="w-5 h-5 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
-            </div>
-          </div>
-          <p className="text-2xl font-bold text-gray-900">{formatPrice(stats.totalRevenue)}</p>
-          <p className="text-xs text-gray-500 mt-2">{t("total_revenue")}</p>
+        <div className="admin-luxury-card p-6">
+          <p className="text-sm font-medium text-[#4A3F2E] mb-3">{t('revenue')}</p>
+          <p className="text-3xl font-bold text-[#231E16] tracking-tight">{formatPrice(stats.totalRevenue)}</p>
+          <p className="text-xs text-[#6B5D47] mt-2">{t("total_revenue")}</p>
         </div>
 
         {/* Orders */}
-        <div className="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
-          <div className="flex items-center justify-between mb-4">
-            <h3 className="text-sm font-medium text-gray-500 uppercase tracking-wider">{t('orders')}</h3>
-            <div className="p-2 bg-blue-50 rounded-lg">
-              <svg className="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" /></svg>
-            </div>
-          </div>
-          <p className="text-2xl font-bold text-gray-900">{stats.totalOrdersCount}</p>
-          <p className="text-xs text-gray-500 mt-2">{t("validated_orders")}</p>
+        <div className="admin-luxury-card p-6">
+          <p className="text-sm font-medium text-[#4A3F2E] mb-3">{t('orders')}</p>
+          <p className="text-3xl font-bold text-[#231E16] tracking-tight">{stats.totalOrdersCount}</p>
+          <p className="text-xs text-[#6B5D47] mt-2">{t("validated_orders")}</p>
         </div>
 
         {/* Customers */}
-        <div className="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
-          <div className="flex items-center justify-between mb-4">
-            <h3 className="text-sm font-medium text-gray-500 uppercase tracking-wider">{t('customers')}</h3>
-            <div className="p-2 bg-orange-50 rounded-lg">
-              <svg className="w-5 h-5 text-orange-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" /></svg>
-            </div>
-          </div>
-          <p className="text-2xl font-bold text-gray-900">{stats.totalCustomers}</p>
-          <p className="text-xs text-gray-500 mt-2">{t('registered_customers')}</p>
+        <div className="admin-luxury-card p-6">
+          <p className="text-sm font-medium text-[#4A3F2E] mb-3">{t('customers')}</p>
+          <p className="text-3xl font-bold text-[#231E16] tracking-tight">{stats.totalCustomers}</p>
+          <p className="text-xs text-[#6B5D47] mt-2">{t('registered_customers')}</p>
         </div>
 
         {/* AOV */}
-        <div className="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
-          <div className="flex items-center justify-between mb-4">
-            <h3 className="text-sm font-medium text-gray-500 uppercase tracking-wider">{t('aov')}</h3>
-            <div className="p-2 bg-purple-50 rounded-lg">
-              <svg className="w-5 h-5 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" /></svg>
-            </div>
-          </div>
-          <p className="text-2xl font-bold text-gray-900">{formatPrice(stats.averageOrderValue)}</p>
-          <p className="text-xs text-gray-500 mt-2">{t('avg_spend')}</p>
+        <div className="admin-luxury-card p-6">
+          <p className="text-sm font-medium text-[#4A3F2E] mb-3">{t('aov')}</p>
+          <p className="text-3xl font-bold text-[#231E16] tracking-tight">{formatPrice(stats.averageOrderValue)}</p>
+          <p className="text-xs text-[#6B5D47] mt-2">{t('avg_spend')}</p>
         </div>
       </div>
 
       {/* Chart & Recent Orders */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
         
         {/* Graph */}
-        <div className="lg:col-span-2 bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
+        <div className="lg:col-span-2 admin-luxury-card p-6">
           <div className="flex justify-between items-center mb-6">
-            <h2 className="text-lg font-bold text-gray-900">{t("sales_last_30_days")}</h2>
+            <h2 className="text-base font-bold text-[#231E16]">{t("sales_last_30_days")}</h2>
           </div>
           <div className="h-[300px] w-full">
             <DashboardChart data={stats.salesData} />
@@ -101,10 +80,10 @@ export default async function AdminDashboardPage() {
         </div>
 
         {/* Recent Orders List */}
-        <div className="bg-white p-6 rounded-xl border border-gray-200 shadow-sm flex flex-col">
+        <div className="admin-luxury-card p-6 flex flex-col">
           <div className="flex justify-between items-center mb-6">
-            <h2 className="text-lg font-bold text-gray-900">{t('latest_orders')}</h2>
-            <Link href="/admin/orders" className="text-sm font-medium text-orange-700 hover:text-orange-700">{t('view_all')}</Link>
+            <h2 className="text-base font-bold text-[#231E16]">{t('latest_orders')}</h2>
+            <Link href="/admin/orders" className="text-xs font-semibold text-[#9E5A1D] hover:text-[#231E16] transition-colors">{t('view_all')}</Link>
           </div>
           
           <div className="flex-1 overflow-y-auto">

@@ -26,6 +26,9 @@ type FooterProps = {
   footerSocialTwitter?: string;
   footerSocialInstagram?: string;
   footerSocialLinkedin?: string;
+  footerSocialYoutube?: string;
+  footerSocialTiktok?: string;
+  footerSocialTelegram?: string;
   footerColumns?: Array<{ title: string; links: Array<{ label: string; url: string }> }>;
   categories?: Array<{ id: string; name: string; slug: string | null }>;
   footerLogoImage?: string;
@@ -45,10 +48,13 @@ type FooterProps = {
 export default function Footer({
   footerLogoImage,
   footerCopyright = 'GOLAY INVEST © 2011-2026',
-  footerSocialFacebook = 'https://facebook.com',
-  footerSocialTwitter = 'https://x.com',
-  footerSocialInstagram = 'https://instagram.com',
-  footerSocialLinkedin = 'https://linkedin.com',
+  footerSocialFacebook,
+  footerSocialTwitter,
+  footerSocialInstagram,
+  footerSocialLinkedin,
+  footerSocialYoutube,
+  footerSocialTiktok,
+  footerSocialTelegram,
 }: FooterProps) {
   const t = useTranslations('Footer');
   const pathname = usePathname();
@@ -73,7 +79,7 @@ export default function Footer({
 
   return (
     <footer className="w-full bg-[#161719] text-white/70 font-sans border-t border-white/[0.08] relative z-20">
-      
+
       {/* 1. Top Section: Centered Logo with horizontal divider lines */}
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-12">
         <div className="relative flex items-center justify-center">
@@ -108,7 +114,7 @@ export default function Footer({
       {/* 2. Main Columns Section (5 Columns matching GoldBroker) */}
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-12 sm:pb-16">
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8 lg:gap-7">
-          
+
           {/* Column 1: About us */}
           <div>
             <h3 className="font-serif font-semibold text-[17px] text-white mb-4 tracking-normal">
@@ -384,84 +390,125 @@ export default function Footer({
       {/* 3. Bottom Sub-Footer Bar */}
       <div className="w-full border-t border-white/[0.12] py-6 px-4 sm:px-6 lg:px-8 bg-[#141517]">
         <div className="max-w-[1280px] mx-auto flex flex-col lg:flex-row items-center justify-between gap-5 text-[12px] text-white/50">
-          
+
           {/* Left: Social Icons + App Store Badges */}
           <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4 sm:gap-5">
             {/* Social Icons (Linear stroke in subtle gold) */}
             <div className="flex items-center space-x-3 text-white/70">
               {/* Facebook */}
-              <a
-                href={footerSocialFacebook}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:text-[#E8A63D] transition-colors"
-                aria-label="Facebook"
-              >
-                <svg className="w-4 h-4 fill-none stroke-current" strokeWidth="1.8" viewBox="0 0 24 24">
-                  <circle cx="12" cy="12" r="10" />
-                  <path d="M14 9h-2a1 1 0 0 0-1 1v2H9v3h2v6h3v-6h2l1-3h-3V9.5a.5.5 0 0 1 .5-.5h.5V9z" fill="currentColor" stroke="none" />
-                </svg>
-              </a>
+              {footerSocialFacebook && footerSocialFacebook !== '#' && (
+                <a
+                  href={footerSocialFacebook}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-[#E8A63D] transition-colors"
+                  aria-label="Facebook"
+                >
+                  <svg className="w-4 h-4 fill-none stroke-current" strokeWidth="1.8" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="10" />
+                    <path d="M14 9h-2a1 1 0 0 0-1 1v2H9v3h2v6h3v-6h2l1-3h-3V9.5a.5.5 0 0 1 .5-.5h.5V9z" fill="currentColor" stroke="none" />
+                  </svg>
+                </a>
+              )}
 
               {/* X / Twitter */}
-              <a
-                href={footerSocialTwitter}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:text-[#E8A63D] transition-colors text-[13px] font-bold"
-                aria-label="X"
-              >
-                <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
-                  <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-                </svg>
-              </a>
+              {footerSocialTwitter && footerSocialTwitter !== '#' && (
+                <a
+                  href={footerSocialTwitter}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-[#E8A63D] transition-colors text-[13px] font-bold"
+                  aria-label="X"
+                >
+                  <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                  </svg>
+                </a>
+              )}
 
               {/* Instagram */}
-              <a
-                href={footerSocialInstagram}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:text-[#E8A63D] transition-colors"
-                aria-label="Instagram"
-              >
-                <svg className="w-4 h-4 fill-none stroke-current" strokeWidth="1.8" viewBox="0 0 24 24">
-                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
-                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
-                </svg>
-              </a>
+              {footerSocialInstagram && footerSocialInstagram !== '#' && (
+                <a
+                  href={footerSocialInstagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-[#E8A63D] transition-colors"
+                  aria-label="Instagram"
+                >
+                  <svg className="w-4 h-4 fill-none stroke-current" strokeWidth="1.8" viewBox="0 0 24 24">
+                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+                  </svg>
+                </a>
+              )}
 
               {/* LinkedIn */}
-              <a
-                href={footerSocialLinkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:text-[#E8A63D] transition-colors"
-                aria-label="LinkedIn"
-              >
-                <svg className="w-4 h-4 fill-none stroke-current" strokeWidth="1.8" viewBox="0 0 24 24">
-                  <rect x="2" y="2" width="20" height="20" rx="5" />
-                  <path d="M8 11v5m0-8v.01M12 16v-5m0 0a2 2 0 0 1 4 0v5" />
-                </svg>
-              </a>
+              {footerSocialLinkedin && footerSocialLinkedin !== '#' && (
+                <a
+                  href={footerSocialLinkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-[#E8A63D] transition-colors"
+                  aria-label="LinkedIn"
+                >
+                  <svg className="w-4 h-4 fill-none stroke-current" strokeWidth="1.8" viewBox="0 0 24 24">
+                    <rect x="2" y="2" width="20" height="20" rx="5" />
+                    <path d="M8 11v5m0-8v.01M12 16v-5m0 0a2 2 0 0 1 4 0v5" />
+                  </svg>
+                </a>
+              )}
 
               {/* YouTube */}
-              <a
-                href="https://youtube.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:text-[#E8A63D] transition-colors"
-                aria-label="YouTube"
-              >
-                <svg className="w-4 h-4 fill-none stroke-current" strokeWidth="1.8" viewBox="0 0 24 24">
-                  <rect x="2" y="4" width="20" height="16" rx="4" />
-                  <polygon points="10 9 15 12 10 15 10 9" fill="currentColor" stroke="none" />
-                </svg>
-              </a>
+              {footerSocialYoutube && footerSocialYoutube !== '#' && (
+                <a
+                  href={footerSocialYoutube}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-[#E8A63D] transition-colors"
+                  aria-label="YouTube"
+                >
+                  <svg className="w-4 h-4 fill-none stroke-current" strokeWidth="1.8" viewBox="0 0 24 24">
+                    <rect x="2" y="4" width="20" height="16" rx="4" />
+                    <polygon points="10 9 15 12 10 15 10 9" fill="currentColor" stroke="none" />
+                  </svg>
+                </a>
+              )}
+
+              {/* TikTok */}
+              {footerSocialTiktok && footerSocialTiktok !== '#' && (
+                <a
+                  href={footerSocialTiktok}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-[#E8A63D] transition-colors"
+                  aria-label="TikTok"
+                >
+                  <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                    <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z" />
+                  </svg>
+                </a>
+              )}
+
+              {/* Telegram */}
+              {footerSocialTelegram && footerSocialTelegram !== '#' && (
+                <a
+                  href={footerSocialTelegram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-[#E8A63D] transition-colors"
+                  aria-label="Telegram"
+                >
+                  <svg className="w-4 h-4 fill-none stroke-current" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">
+                    <path d="M21.5 4.5L2.5 11.5l7 2.5 2.5 7 3.5-4.5 5 3.5 1-15.5z" />
+                    <path d="M9.5 14l12-9.5" />
+                  </svg>
+                </a>
+              )}
 
               {/* RSS */}
               <a
-                href="/feed.xml"
+                href="/rss.xml"
                 className="hover:text-[#E8A63D] transition-colors"
                 aria-label="RSS Feed"
               >

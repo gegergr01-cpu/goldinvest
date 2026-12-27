@@ -15,7 +15,7 @@ import { SITE_URL } from '@/lib/site';
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const locale = await getLocale();
-  
+
   const product = await getCachedProductBySlug(slug, locale);
   const storeName = process.env.NEXT_PUBLIC_STORE_NAME || "GOLAY INVEST";
 
@@ -36,7 +36,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
   const { slug } = await params;
   const locale = await getLocale();
   const localePrefix = locale === 'fr' ? '' : `/${locale}`;
-  
+
   const product = await getCachedProductBySlug(slug, locale);
   const t = await getTranslations('Product');
 
@@ -214,7 +214,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
               </Link>
               <span className="text-[#C8732A]/50">/</span>
               {(product as any).categories && (product as any).categories.length > 0 ? (
-                <Link 
+                <Link
                   href={`${localePrefix}/product-category/${(product as any).categories[0].slug || (product as any).categories[0].id}`}
                   className="hover:text-[#C8732A] transition-colors font-medium"
                 >
@@ -239,7 +239,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
         {/* Main Product Container */}
         <div className="max-w-7xl mx-auto px-4 sm:px-8 py-8 sm:py-12">
           <div id="cart-notification-portal"></div>
-          
+
           <div className="flex flex-col lg:flex-row gap-10 lg:gap-14">
             <ProductPageClient
               product={product as any}
@@ -260,7 +260,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           </div>
 
           {/* Description & Reviews Tabs */}
-          <ProductReviews 
+          <ProductReviews
             productId={product.id}
             productTitle={product.title}
             reviews={(product as any).reviews || []}
@@ -291,12 +291,12 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
                 <span>→</span>
               </Link>
             </div>
-            
+
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
               {relatedProducts.length > 0 ? (
                 relatedProducts.map(rp => {
-                  const images = Array.isArray(rp.images) 
-                    ? rp.images 
+                  const images = Array.isArray(rp.images)
+                    ? rp.images
                     : (typeof rp.images === 'string' ? JSON.parse(rp.images || '[]') : []);
                   const localizedTrans = (rp as any).translations?.find((tr: any) => tr.locale === locale);
                   const localizedTitle = localizedTrans?.title || rp.title;

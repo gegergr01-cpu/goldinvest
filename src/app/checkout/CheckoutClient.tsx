@@ -6,6 +6,7 @@ import { useCartStore } from '@/store/cartStore';
 import Link from 'next/link';
 import { processCheckout, validateCoupon } from '@/actions/checkout';
 import { useCurrency } from '@/components/CurrencyProvider';
+import { getAvailableCountriesForZones, resolveShippingZoneForCountry } from '@/lib/shippingZones';
 import { useTranslations, useLocale } from 'next-intl';
 
 interface CheckoutClientProps {
@@ -31,18 +32,25 @@ export default function CheckoutClient({ settings, zones }: CheckoutClientProps)
   const router = useRouter();
   const { items: cart, getTotalPrice, clearCart, coupon, setCoupon } = useCartStore();
 
-  const [selectedCountry, setSelectedCountry] = useState(zones.length > 0 ? zones[0].name : '');
-  const [shippingCountry, setShippingCountry] = useState(zones.length > 0 ? zones[0].name : '');
+  const availableCountries = getAvailableCountriesForZones(zones);
+  const defaultCountry = availableCountries.includes('Switzerland')
+    ? 'Switzerland'
+    : availableCountries.includes('France')
+      ? 'France'
+      : availableCountries[0] || '';
+
+  const [selectedCountry, setSelectedCountry] = useState(defaultCountry);
+  const [shippingCountry, setShippingCountry] = useState(defaultCountry);
   const [shipToDifferentAddress, setShipToDifferentAddress] = useState(false);
 
   const effectiveShippingCountry = shipToDifferentAddress ? shippingCountry : selectedCountry;
-  const activeZone = zones.find(z => z.name === effectiveShippingCountry);
+  const activeZone = resolveShippingZoneForCountry(effectiveShippingCountry, zones);
   const activeMethods = activeZone?.methods || [];
 
   const [shippingMethodId, setShippingMethodId] = useState(activeMethods.length > 0 ? activeMethods[0].id : '');
 
   useEffect(() => {
-    const newActiveZone = zones.find(z => z.name === effectiveShippingCountry);
+    const newActiveZone = resolveShippingZoneForCountry(effectiveShippingCountry, zones);
     const newMethods = newActiveZone?.methods || [];
     if (newMethods.length > 0) {
       setShippingMethodId(newMethods[0].id);
@@ -303,10 +311,10 @@ export default function CheckoutClient({ settings, zones }: CheckoutClientProps)
               onChange={(e) => setSelectedCountry(e.target.value)}
               className="w-full px-4 py-2 border border-gray-200 bg-gray-50 rounded focus:ring-orange-500 focus:border-orange-500"
             >
-              {zones.map((zone) => (
-                <option key={zone.name} value={zone.name}>{tCountries(zone.name) || zone.name}</option>
+              {availableCountries.map((countryName) => (
+                <option key={countryName} value={countryName}>{tCountries(countryName) || countryName}</option>
               ))}
-              {zones.length === 0 && <option value="">{t('no_shipping_zones')}</option>}
+              {availableCountries.length === 0 && <option value="">{t('no_shipping_zones')}</option>}
             </select>
           </div>
 
@@ -473,7 +481,14 @@ export default function CheckoutClient({ settings, zones }: CheckoutClientProps)
                 ) : (
                   activeMethods.map((method) => (
                     <label key={method.id} className="flex items-center justify-end gap-2 cursor-pointer">
-                      <span className="text-gray-600">{method.type}: {formatPrice(method.rate)}</span>
+                      <span className="text-gray-600">
+                        {method.type}:{' '}
+                        {method.rate === 0 ? (
+                          <span className="text-emerald-600 font-semibold">Gratuit</span>
+                        ) : (
+                          formatPrice(method.rate)
+                        )}
+                      </span>
                       <input
                         type="radio"
                         name="shippingMethod"

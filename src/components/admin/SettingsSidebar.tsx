@@ -57,11 +57,11 @@ export default function SettingsSidebar() {
   ];
 
   return (
-    <aside className="w-72 bg-white border-r border-gray-200 h-full flex flex-col overflow-y-auto">
-      <div className="p-4 border-b border-gray-200 sticky top-0 bg-white z-10">
+    <aside className="w-72 bg-[#F8F2E6] border-r border-[#DDD0B8] h-full flex flex-col overflow-y-auto shrink-0">
+      <div className="p-4 border-b border-[#DDD0B8] sticky top-0 bg-[#F8F2E6] z-10">
         <Link 
           href="/admin" 
-          className="flex items-center justify-center w-full bg-blue-600 text-white py-2 px-4 rounded-md font-medium hover:bg-blue-700 transition-colors"
+          className="flex items-center justify-center w-full bg-[#FCF8EF] text-[#231E16] border border-[#D4C2A0] py-2 px-4 rounded-xl font-medium text-sm hover:bg-[#EFE4CE] transition-colors shadow-xs"
         >
           <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" /></svg>
           {tSettings('back_to_dashboard') || 'Back to dashboard'}
@@ -71,7 +71,7 @@ export default function SettingsSidebar() {
       <nav className="p-4 space-y-6">
         {navGroups.map((group, idx) => (
           <div key={idx}>
-            <h3 className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-3 px-3">
+            <h3 className="text-[11px] font-semibold text-[#7A6B52] uppercase tracking-wider mb-2.5 px-3">
               {group.title}
             </h3>
             <ul className="space-y-1">
@@ -81,13 +81,13 @@ export default function SettingsSidebar() {
                   <li key={item.href}>
                     <Link
                       href={item.href}
-                      className={`flex items-center px-3 py-2 text-sm font-medium rounded-md transition-colors ${
+                      className={`flex items-center px-3 py-2 text-sm rounded-xl transition-colors ${
                         isActive 
-                          ? 'bg-gray-100 text-gray-900' 
-                          : 'text-gray-700 hover:bg-gray-50 hover:text-gray-900'
+                          ? 'bg-[#E3CFA9] text-[#231E16] font-semibold' 
+                          : 'text-[#4A3F2E] font-medium hover:bg-[#EFE5D1] hover:text-[#231E16]'
                       }`}
                     >
-                      <svg className={`w-4 h-4 mr-3 flex-shrink-0 ${isActive ? 'text-gray-900' : 'text-gray-500'}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <svg className={`w-4 h-4 mr-3 flex-shrink-0 ${isActive ? 'text-[#231E16]' : 'text-[#7A6B52]'}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d={item.icon} />
                       </svg>
                       {item.label}

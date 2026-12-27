@@ -6,7 +6,7 @@ export default function AdminSidebarNav({ links }: { links: { href: string, labe
   const pathname = usePathname();
   
   return (
-    <nav className="flex-1 px-4 py-6 space-y-2">
+    <nav className="flex-1 px-3 py-2 space-y-0.5 overflow-y-auto">
       {links.map((link) => {
          const isActive = link.href === '/admin' 
             ? pathname === '/admin'
@@ -16,14 +16,13 @@ export default function AdminSidebarNav({ links }: { links: { href: string, labe
            <Link 
              key={link.href}
              href={link.href}
-             className={`flex items-center px-4 py-2 text-sm font-medium rounded-md transition ${
+             className={`flex items-center px-3 py-2 text-[13.5px] rounded-xl transition-colors ${
                isActive 
-                 ? 'bg-orange-500 text-white shadow-sm' 
-                 : 'text-gray-700 hover:bg-orange-50 hover:text-orange-700'
+                 ? 'bg-[#E3CFA9] text-[#231E16] font-semibold shadow-[inset_0_1px_0_rgba(255,255,255,0.45)]' 
+                 : 'text-[#4A3F2E] font-medium hover:bg-[#EFE5D1] hover:text-[#231E16]'
              }`}
            >
-             {link.icon && <span className="mr-3">{link.icon}</span>}
-             {link.label}
+             <span className="truncate">{link.label}</span>
            </Link>
          );
       })}

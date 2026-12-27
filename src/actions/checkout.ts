@@ -4,6 +4,7 @@ import { cookies } from 'next/headers';
 import prisma from '@/lib/prisma';
 import { createClient } from '@/utils/supabase/server';
 import { checkRateLimit, getClientIp } from '@/lib/rateLimit';
+import { resolveShippingZoneForCountry } from '@/lib/shippingZones';
 
 const ALLOWED_PAYMENT_METHODS = ['STRIPE', 'PAYPAL', 'BANK_TRANSFER'] as const;
 const MAX_CART_LINES = 50;
@@ -110,20 +111,23 @@ export async function processCheckout(formData: FormData, cartItems: any[], fina
       return { error: "This payment method is not available." };
     }
 
-    const validZone = await prisma.shippingZone.findFirst({
-      where: { name: effectiveCountry, isActive: true },
-      include: { methods: { where: { id: shippingMethodId, isActive: true } } }
+    const activeZones = await prisma.shippingZone.findMany({
+      where: { isActive: true },
+      include: { methods: { where: { isActive: true } } }
     });
+
+    const validZone = resolveShippingZoneForCountry(effectiveCountry, activeZones);
 
     if (!validZone) {
       return { error: "This shipping zone is not currently covered." };
     }
 
-    if (!validZone.methods || validZone.methods.length === 0) {
+    const selectedMethod = validZone.methods.find(m => m.id === shippingMethodId);
+    if (!selectedMethod) {
       return { error: "Invalid shipping method." };
     }
 
-    const shippingRate = validZone.methods[0].rate;
+    const shippingRate = selectedMethod.rate;
 
     // ===== SERVER-SIDE PRICE VERIFICATION =====
     // Never trust client-provided prices. Fetch real prices from database.
@@ -252,7 +256,7 @@ export async function processCheckout(formData: FormData, cartItems: any[], fina
         country: shippingCountry
       } : null,
       shippingCost: shippingRate,
-      shippingMethodName: validZone.methods[0].type,
+      shippingMethodName: selectedMethod.type,
       subTotal: serverCartTotal,
       discount: discountAmount,
       couponCode: couponCode || null,

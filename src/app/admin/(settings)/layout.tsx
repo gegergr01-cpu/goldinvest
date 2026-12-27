@@ -26,14 +26,14 @@ export default async function SettingsLayout({ children }: { children: React.Rea
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 flex">
+    <div className="admin-luxury-theme min-h-screen flex">
       <AutoLogout redirectUrl="/admin/login" timeoutMs={15 * 60 * 1000} />
       
       {/* Settings Sidebar */}
       <SettingsSidebar />
 
       {/* Main Content */}
-      <main className="flex-1 overflow-auto p-8">
+      <main className="flex-1 overflow-auto p-6 lg:p-8">
         {children}
       </main>
     </div>

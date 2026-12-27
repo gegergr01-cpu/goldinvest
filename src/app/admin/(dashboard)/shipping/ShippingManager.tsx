@@ -8,6 +8,7 @@ import {
   addShippingMethod, updateShippingMethod, deleteShippingMethod 
 } from '@/actions/shipping';
 import { COUNTRIES } from './countries';
+import { REGIONAL_ZONES, isRegionalZone } from '@/lib/shippingZones';
 import { useTranslations } from 'next-intl';
 
 export type ShippingMethod = {
@@ -204,9 +205,16 @@ export default function ShippingManager({ initialZones }: { initialZones: Shippi
                 className="w-full border border-gray-300 px-3 py-2 rounded-md"
               >
                 <option value="">{t('select_country')}</option>
-                {COUNTRIES.map((c) => (
-                  <option key={c} value={c}>{tCountries(c) || c}</option>
-                ))}
+                <optgroup label="Zones régionales & International">
+                  {REGIONAL_ZONES.map((z) => (
+                    <option key={z} value={z}>{z}</option>
+                  ))}
+                </optgroup>
+                <optgroup label="Pays individuels">
+                  {COUNTRIES.map((c) => (
+                    <option key={c} value={c}>{tCountries(c) || c}</option>
+                  ))}
+                </optgroup>
               </select>
             </div>
             <div className="flex items-center mt-6">
@@ -250,7 +258,9 @@ export default function ShippingManager({ initialZones }: { initialZones: Shippi
             <div key={zone.id} className="border border-gray-200 rounded-md overflow-hidden bg-white">
               <div className="bg-gray-100 px-4 py-3 border-b border-gray-200 flex justify-between items-center">
                 <div className="flex items-center gap-3">
-                  <h3 className="font-bold text-gray-800 text-lg">{tCountries(zone.name) || zone.name}</h3>
+                  <h3 className="font-bold text-gray-800 text-lg">
+                    {isRegionalZone(zone.name) ? zone.name : (tCountries(zone.name) || zone.name)}
+                  </h3>
                   <span className={`px-2 py-0.5 text-xs font-semibold rounded-full ${zone.isActive ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'}`}>
                     {zone.isActive ? t('active') : t('inactive')}
                   </span>
