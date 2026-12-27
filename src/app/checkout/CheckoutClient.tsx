@@ -42,6 +42,8 @@ export default function CheckoutClient({ settings, zones }: CheckoutClientProps)
   const [selectedCountry, setSelectedCountry] = useState(defaultCountry);
   const [shippingCountry, setShippingCountry] = useState(defaultCountry);
   const [shipToDifferentAddress, setShipToDifferentAddress] = useState(false);
+  const [receptionMode, setReceptionMode] = useState<'delivery' | 'vault'>('delivery');
+  const [vaultLocation, setVaultLocation] = useState<string>('Suisse (Genève / Zurich)');
 
   const effectiveShippingCountry = shipToDifferentAddress ? shippingCountry : selectedCountry;
   const activeZone = resolveShippingZoneForCountry(effectiveShippingCountry, zones);
@@ -87,7 +89,7 @@ export default function CheckoutClient({ settings, zones }: CheckoutClientProps)
   }
 
   const selectedMethod = activeMethods.find(m => m.id === shippingMethodId);
-  const shippingCost = selectedMethod ? selectedMethod.rate : 0;
+  const shippingCost = receptionMode === 'vault' ? 0 : (selectedMethod ? selectedMethod.rate : 0);
 
   const finalTotal = Math.max(0, cartTotal - discountAmount) + shippingCost;
 
@@ -134,6 +136,10 @@ export default function CheckoutClient({ settings, zones }: CheckoutClientProps)
     }
     formData.append('currency', currentCurrency);
     formData.append('locale', locale);
+    formData.append('receptionMode', receptionMode);
+    if (receptionMode === 'vault') {
+      formData.append('vaultLocation', vaultLocation);
+    }
 
     const res = await processCheckout(formData, cart, finalTotal, paymentMethod as any);
 
@@ -251,6 +257,78 @@ export default function CheckoutClient({ settings, zones }: CheckoutClientProps)
         {/* Colonne de Gauche : Formulaire de Facturation */}
         <div className="lg:col-span-7 space-y-8">
 
+          {/* Mode de réception : Livraison vs Coffres Privés Haute Sécurité */}
+          <div className="bg-[#FAF7F0] border border-[#E5D9C3] rounded-xl p-5 space-y-4">
+            <div>
+              <h2 className="text-base font-bold text-[#0E2036]">Mode de réception de vos métaux précieux</h2>
+              <p className="text-xs text-[#6E685F] mt-0.5">
+                Choisissez entre une livraison assurée à votre adresse ou une mise en coffre sécurisé à votre nom.
+              </p>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <button
+                type="button"
+                onClick={() => setReceptionMode('delivery')}
+                className={`text-left p-4 rounded-xl border-2 transition-all cursor-pointer ${
+                  receptionMode === 'delivery'
+                    ? 'border-[#C8732A] bg-white shadow-sm'
+                    : 'border-[#E8DFCE] bg-white/60 hover:border-[#D4C2A0]'
+                }`}
+              >
+                <div className="flex items-center justify-between mb-1">
+                  <span className="font-bold text-sm text-[#0E2036]">Livraison assurée à domicile</span>
+                  <span className="text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">UE &amp; Monde</span>
+                </div>
+                <p className="text-xs text-[#6E685F]">
+                  Expédition discrète, scellée et 100 % assurée jusqu&apos;à remise contre signature.
+                </p>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setReceptionMode('vault');
+                  setShipToDifferentAddress(false);
+                }}
+                className={`text-left p-4 rounded-xl border-2 transition-all cursor-pointer ${
+                  receptionMode === 'vault'
+                    ? 'border-[#C8732A] bg-white shadow-sm'
+                    : 'border-[#E8DFCE] bg-white/60 hover:border-[#D4C2A0]'
+                }`}
+              >
+                <div className="flex items-center justify-between mb-1">
+                  <span className="font-bold text-sm text-[#0E2036]">Coffres Privés Haute Sécurité</span>
+                  <span className="text-[11px] font-semibold text-[#9E5A1D] bg-[#F7ECDA] px-2 py-0.5 rounded-full">Stockage alloué</span>
+                </div>
+                <p className="text-xs text-[#6E685F]">
+                  Garde nominative hors système bancaire, 100 % assurée, avec certificat de propriété.
+                </p>
+              </button>
+            </div>
+
+            {receptionMode === 'vault' && (
+              <div className="bg-white border border-[#DEC9A4] rounded-xl p-4 space-y-3">
+                <div>
+                  <label className="block text-xs font-semibold text-[#0E2036] mb-1.5">
+                    Site de stockage souhaité
+                  </label>
+                  <select
+                    value={vaultLocation}
+                    onChange={(e) => setVaultLocation(e.target.value)}
+                    className="w-full px-3 py-2 border border-[#D4C2A0] bg-[#FCF9F2] rounded-lg text-sm text-[#0E2036] focus:ring-[#C8732A] focus:border-[#C8732A]"
+                  >
+                    <option value="Suisse (Genève / Zurich)">Suisse (Genève / Zurich) — Coffre Privé Haute Sécurité</option>
+                    <option value="Londres (Royaume-Uni)">Londres (Royaume-Uni) — Coffre Privé Haute Sécurité</option>
+                    <option value="Singapour">Singapour — Coffre Privé Haute Sécurité</option>
+                  </select>
+                </div>
+                <div className="text-xs text-[#5A4D38] bg-[#FAF4E8] border border-[#E8D8BC] rounded-lg p-3 leading-relaxed">
+                  <strong>Mise en coffre sélectionnée :</strong> Votre adresse ci-dessous est uniquement utilisée pour l&apos;établissement de votre <strong>facture nominative</strong> et de votre <strong>certificat de propriété</strong> (obligations KYC). Aucun colis ne sera expédié à votre domicile : vos métaux seront alloués en votre nom propre et déposés directement dans nos coffres privés haute sécurité à <strong>{vaultLocation}</strong>.
+                </div>
+              </div>
+            )}
+          </div>
+
           <div className="bg-gray-50 p-4 rounded text-sm text-gray-700">
             {t('have_coupon')} <button type="button" onClick={() => setShowCouponInput(!showCouponInput)} className="text-orange-700 hover:underline font-medium">{t('click_to_enter_code')}</button>
           </div>
@@ -284,6 +362,78 @@ export default function CheckoutClient({ settings, zones }: CheckoutClientProps)
               </button>
             </div>
           )}
+
+          {/* Mode de réception : Livraison vs Coffres Privés Haute Sécurité */}
+          <div className="bg-[#FAF7F0] border border-[#E5D9C3] rounded-xl p-5 space-y-4">
+            <div>
+              <h2 className="text-base font-bold text-[#0E2036]">Mode de réception de vos métaux précieux</h2>
+              <p className="text-xs text-[#6E685F] mt-0.5">
+                Choisissez entre une livraison assurée à votre adresse ou une mise en coffre sécurisé à votre nom.
+              </p>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <button
+                type="button"
+                onClick={() => setReceptionMode('delivery')}
+                className={`text-left p-4 rounded-xl border-2 transition-all cursor-pointer ${
+                  receptionMode === 'delivery'
+                    ? 'border-[#C8732A] bg-white shadow-sm'
+                    : 'border-[#E8DFCE] bg-white/60 hover:border-[#D4C2A0]'
+                }`}
+              >
+                <div className="flex items-center justify-between mb-1">
+                  <span className="font-bold text-sm text-[#0E2036]">Livraison assurée à domicile</span>
+                  <span className="text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">UE &amp; Monde</span>
+                </div>
+                <p className="text-xs text-[#6E685F]">
+                  Expédition discrète, scellée et 100 % assurée jusqu&apos;à remise contre signature.
+                </p>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setReceptionMode('vault');
+                  setShipToDifferentAddress(false);
+                }}
+                className={`text-left p-4 rounded-xl border-2 transition-all cursor-pointer ${
+                  receptionMode === 'vault'
+                    ? 'border-[#C8732A] bg-white shadow-sm'
+                    : 'border-[#E8DFCE] bg-white/60 hover:border-[#D4C2A0]'
+                }`}
+              >
+                <div className="flex items-center justify-between mb-1">
+                  <span className="font-bold text-sm text-[#0E2036]">Coffres Privés Haute Sécurité</span>
+                  <span className="text-[11px] font-semibold text-[#9E5A1D] bg-[#F7ECDA] px-2 py-0.5 rounded-full">Stockage alloué</span>
+                </div>
+                <p className="text-xs text-[#6E685F]">
+                  Garde nominative hors système bancaire, 100 % assurée, avec certificat de propriété.
+                </p>
+              </button>
+            </div>
+
+            {receptionMode === 'vault' && (
+              <div className="bg-white border border-[#DEC9A4] rounded-xl p-4 space-y-3">
+                <div>
+                  <label className="block text-xs font-semibold text-[#0E2036] mb-1.5">
+                    Site de stockage souhaité
+                  </label>
+                  <select
+                    value={vaultLocation}
+                    onChange={(e) => setVaultLocation(e.target.value)}
+                    className="w-full px-3 py-2 border border-[#D4C2A0] bg-[#FCF9F2] rounded-lg text-sm text-[#0E2036] focus:ring-[#C8732A] focus:border-[#C8732A]"
+                  >
+                    <option value="Suisse (Genève / Zurich)">Suisse (Genève / Zurich) — Coffre Privé Haute Sécurité</option>
+                    <option value="Londres (Royaume-Uni)">Londres (Royaume-Uni) — Coffre Privé Haute Sécurité</option>
+                    <option value="Singapour">Singapour — Coffre Privé Haute Sécurité</option>
+                  </select>
+                </div>
+                <div className="text-xs text-[#5A4D38] bg-[#FAF4E8] border border-[#E8D8BC] rounded-lg p-3 leading-relaxed">
+                  <strong>Mise en coffre sélectionnée :</strong> Votre adresse ci-dessous est uniquement utilisée pour l&apos;établissement de votre <strong>facture nominative</strong> et de votre <strong>certificat de propriété</strong> (obligations KYC). Aucun colis ne sera expédié à votre domicile : vos métaux seront alloués en votre nom propre et déposés directement dans nos coffres privés haute sécurité à <strong>{vaultLocation}</strong>.
+                </div>
+              </div>
+            )}
+          </div>
 
           <div className="bg-gray-50 p-4 rounded text-sm text-gray-700">
             {t('already_customer')} <Link href="/login" className="text-orange-700 hover:underline font-medium">{t('click_to_login')}</Link>
@@ -353,6 +503,7 @@ export default function CheckoutClient({ settings, zones }: CheckoutClientProps)
             <label htmlFor="createAccount" className="text-sm text-gray-700 cursor-pointer">{t('create_account_question')}</label>
           </div>
 
+          {receptionMode === 'delivery' && (
           <div className="flex items-center gap-2 pt-4">
             <input
               type="checkbox"
@@ -364,8 +515,9 @@ export default function CheckoutClient({ settings, zones }: CheckoutClientProps)
             />
             <label htmlFor="shipToDifferentAddress" className="text-lg font-bold text-gray-900 cursor-pointer">{t('ship_different_address')}</label>
           </div>
+          )}
 
-          {shipToDifferentAddress && (
+          {receptionMode === 'delivery' && shipToDifferentAddress && (
             <div className="space-y-6 mt-4 p-6 border border-gray-200 rounded-lg bg-white">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div>
@@ -392,10 +544,10 @@ export default function CheckoutClient({ settings, zones }: CheckoutClientProps)
                   onChange={(e) => setShippingCountry(e.target.value)}
                   className="w-full px-4 py-2 border border-gray-200 bg-gray-50 rounded focus:ring-orange-500 focus:border-orange-500"
                 >
-                  {zones.map((zone) => (
-                    <option key={zone.name} value={zone.name}>{zone.name}</option>
+                  {availableCountries.map((countryName) => (
+                    <option key={countryName} value={countryName}>{tCountries(countryName) || countryName}</option>
                   ))}
-                  {zones.length === 0 && <option value="">{t('no_shipping_zones')}</option>}
+                  {availableCountries.length === 0 && <option value="">{t('no_shipping_zones')}</option>}
                 </select>
               </div>
 
@@ -476,7 +628,13 @@ export default function CheckoutClient({ settings, zones }: CheckoutClientProps)
             <div className="border-b border-gray-200 pb-4 mb-4 flex justify-between text-sm text-gray-900">
               <span className="font-bold">{t('shipping')}</span>
               <div className="text-right space-y-2">
-                {activeMethods.length === 0 ? (
+                {receptionMode === 'vault' ? (
+                  <div className="text-xs text-[#0E2036] font-medium">
+                    <span className="block">Coffre Privé Haute Sécurité</span>
+                    <span className="text-[#9E5A1D]">{vaultLocation}</span>
+                    <span className="block text-emerald-600 font-semibold mt-0.5">Frais de livraison : Gratuit</span>
+                  </div>
+                ) : activeMethods.length === 0 ? (
                   <div className="text-gray-500 text-sm">{t('no_shipping_method')}</div>
                 ) : (
                   activeMethods.map((method) => (

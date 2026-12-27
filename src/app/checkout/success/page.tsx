@@ -2,7 +2,7 @@ import Link from 'next/link';
 import prisma from '@/lib/prisma';
 import { getTranslations, getLocale } from 'next-intl/server';
 import { getSettings } from '@/actions/settings';
-import { formatPriceNumber, defaultCurrencyOptions } from '@/lib/formatPrice';
+import { formatCurrencyValue, CurrencyCode, SUPPORTED_CURRENCIES } from '@/lib/currencies';
 
 export const dynamic = 'force-dynamic';
 
@@ -56,17 +56,14 @@ export default async function CheckoutSuccessPage({
     return new Intl.DateTimeFormat(locale, { month: 'long', day: 'numeric', year: 'numeric' }).format(date);
   };
   
-  const currencyOptions = {
-    currencySymbol: settings.currencySymbol || defaultCurrencyOptions.currencySymbol,
-    currencyPosition: (settings.currencyPosition as any) || defaultCurrencyOptions.currencyPosition,
-    thousandSeparator: settings.thousandSeparator !== undefined ? settings.thousandSeparator : defaultCurrencyOptions.thousandSeparator,
-    decimalSeparator: settings.decimalSeparator || defaultCurrencyOptions.decimalSeparator,
-    taxIncludedInPrice: settings.TAX_INCLUDED_IN_PRICE === 'true',
-    defaultVatRate: Number(settings.DEFAULT_VAT_RATE) || 20,
-  };
+  const rawOrderCurrency = (metadata?.currency as string)?.toUpperCase();
+  const orderCurrency: CurrencyCode =
+    rawOrderCurrency && rawOrderCurrency in SUPPORTED_CURRENCIES
+      ? (rawOrderCurrency as CurrencyCode)
+      : 'EUR';
 
   const formatPrice = (price: number) => {
-    return formatPriceNumber(price, currencyOptions);
+    return formatCurrencyValue(price, orderCurrency);
   };
 
   const getPaymentMethodLabel = (method: string) => {
@@ -82,9 +79,20 @@ export default async function CheckoutSuccessPage({
 
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-      <div className="bg-gray-50 text-gray-700 p-4 rounded mb-8">
+      <div className="bg-gray-50 text-gray-700 p-4 rounded mb-6">
         {t('order_received_thanks')}
       </div>
+
+      {metadata?.receptionMode === 'vault' && (
+        <div className="bg-[#FAF4E8] border border-[#DEC9A4] rounded-xl p-5 mb-8">
+          <h3 className="text-sm font-bold text-[#0E2036] mb-1">
+            Stockage en Coffres Privés Haute Sécurité — {metadata?.vaultLocation || 'Suisse (Genève / Zurich)'}
+          </h3>
+          <p className="text-xs text-[#5A4D38] leading-relaxed">
+            Vos métaux précieux seront alloués en votre nom propre et déposés directement dans nos coffres privés haute sécurité dès réception de votre règlement. Votre adresse de facturation a uniquement servi à l&apos;émission de votre facture nominative ; votre <strong>certificat de propriété et de stockage</strong> vous sera transmis par email sécurisé.
+          </p>
+        </div>
+      )}
       
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-sm font-medium text-gray-600 mb-8 border-b border-gray-200 pb-4">
         <div className="flex flex-col sm:block">

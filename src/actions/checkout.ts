@@ -63,6 +63,8 @@ export async function processCheckout(formData: FormData, cartItems: any[], fina
     const shippingMethodId = formData.get('shippingMethod') as string;
     const shipToDifferentAddress = formData.get('shipToDifferentAddress') === 'on';
     const shippingCountry = formData.get('shippingCountry') as string;
+    const receptionMode = (formData.get('receptionMode') as string) === 'vault' ? 'vault' : 'delivery';
+    const vaultLocation = ((formData.get('vaultLocation') as string) || 'Suisse (Genève / Zurich)').trim();
 
     const effectiveCountry = shipToDifferentAddress ? shippingCountry : country;
 
@@ -97,7 +99,7 @@ export async function processCheckout(formData: FormData, cartItems: any[], fina
       item.quantity = qty;
     }
 
-    if (!shippingMethodId || !uuidRegex.test(shippingMethodId)) {
+    if (receptionMode !== 'vault' && (!shippingMethodId || !uuidRegex.test(shippingMethodId))) {
       return { error: "Invalid shipping method. Please refresh the page." };
     }
 
@@ -111,23 +113,29 @@ export async function processCheckout(formData: FormData, cartItems: any[], fina
       return { error: "This payment method is not available." };
     }
 
-    const activeZones = await prisma.shippingZone.findMany({
-      where: { isActive: true },
-      include: { methods: { where: { isActive: true } } }
-    });
+    let shippingRate = 0;
+    let shippingMethodName = `Coffre Privé Haute Sécurité (${vaultLocation})`;
 
-    const validZone = resolveShippingZoneForCountry(effectiveCountry, activeZones);
+    if (receptionMode !== 'vault') {
+      const activeZones = await prisma.shippingZone.findMany({
+        where: { isActive: true },
+        include: { methods: { where: { isActive: true } } }
+      });
 
-    if (!validZone) {
-      return { error: "This shipping zone is not currently covered." };
+      const validZone = resolveShippingZoneForCountry(effectiveCountry, activeZones);
+
+      if (!validZone) {
+        return { error: "This shipping zone is not currently covered." };
+      }
+
+      const selectedMethod = validZone.methods.find(m => m.id === shippingMethodId);
+      if (!selectedMethod) {
+        return { error: "Invalid shipping method." };
+      }
+
+      shippingRate = selectedMethod.rate;
+      shippingMethodName = selectedMethod.type;
     }
-
-    const selectedMethod = validZone.methods.find(m => m.id === shippingMethodId);
-    if (!selectedMethod) {
-      return { error: "Invalid shipping method." };
-    }
-
-    const shippingRate = selectedMethod.rate;
 
     // ===== SERVER-SIDE PRICE VERIFICATION =====
     // Never trust client-provided prices. Fetch real prices from database.
@@ -244,7 +252,7 @@ export async function processCheckout(formData: FormData, cartItems: any[], fina
         postalCode: formData.get('postalCode') as string,
         country: country
       },
-      shipping: shipToDifferentAddress ? {
+      shipping: receptionMode === 'vault' ? null : (shipToDifferentAddress ? {
         firstName: formData.get('shippingFirstName') as string,
         lastName: formData.get('shippingLastName') as string,
         company: formData.get('shippingCompany') as string,
@@ -254,9 +262,11 @@ export async function processCheckout(formData: FormData, cartItems: any[], fina
         city: formData.get('shippingCity') as string,
         postalCode: formData.get('shippingPostalCode') as string,
         country: shippingCountry
-      } : null,
+      } : null),
+      receptionMode,
+      vaultLocation: receptionMode === 'vault' ? vaultLocation : null,
       shippingCost: shippingRate,
-      shippingMethodName: selectedMethod.type,
+      shippingMethodName,
       subTotal: serverCartTotal,
       discount: discountAmount,
       couponCode: couponCode || null,
@@ -267,7 +277,8 @@ export async function processCheckout(formData: FormData, cartItems: any[], fina
     // Fetch settings once for currency and payment config
     const allSettings = await prisma.setting.findMany();
     const settingsMap = allSettings.reduce((acc, s) => ({ ...acc, [s.key]: s.value }), {} as Record<string, string>);
-    const storeCurrencyCode = settingsMap.currency || 'EUR';
+    const orderCurrency = ((formData.get('currency') as string) || settingsMap.currency || 'EUR').toUpperCase();
+    const storeCurrencyCode = orderCurrency;
     const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || process.env.NEXT_PUBLIC_APP_URL || 'https://golayinvest.com';
 
     // Helper to determine the best active fallback payment method
@@ -387,7 +398,7 @@ export async function processCheckout(formData: FormData, cartItems: any[], fina
         lineItems.push({
           price_data: {
             currency,
-            product_data: { name: `Versand (${validZone.methods[0].type})` },
+            product_data: { name: `Livraison (${shippingMethodName})` },
             unit_amount: Math.round(shippingRate * 100),
           },
           quantity: 1,

@@ -22,8 +22,12 @@ export interface QuotePDFData {
   validUntil?: string | Date;
 }
 
-const formatPrice = (price: number) => {
-  return new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR' }).format(price);
+const formatPrice = (price: number, currency: string = 'EUR') => {
+  try {
+    return new Intl.NumberFormat('fr-FR', { style: 'currency', currency: currency || 'EUR' }).format(price);
+  } catch {
+    return new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR' }).format(price);
+  }
 };
 
 const formatDate = (date: Date | string) => {
@@ -64,13 +68,22 @@ async function getStoreLogoAndInfo() {
     const logoSetting = sMap['HEADER_LOGO_IMAGE'];
     if (logoSetting && /^https?:\/\//i.test(logoSetting)) {
       try {
-        const res = await fetch(logoSetting);
+        // PDFKit only supports PNG and JPEG — convert Cloudinary WebP/AVIF/SVG to PNG on the fly
+        const fetchUrl = logoSetting.includes('res.cloudinary.com') && logoSetting.includes('/upload/')
+          ? logoSetting.replace('/upload/', '/upload/f_png/')
+          : logoSetting;
+        const res = await fetch(fetchUrl);
         if (res.ok) {
           const ab = await res.arrayBuffer();
-          logoBuffer = Buffer.from(ab);
+          const buf = Buffer.from(ab);
+          const isPng = buf.length > 8 && buf[0] === 0x89 && buf[1] === 0x50 && buf[2] === 0x4E && buf[3] === 0x47;
+          const isJpeg = buf.length > 3 && buf[0] === 0xFF && buf[1] === 0xD8 && buf[2] === 0xFF;
+          if (isPng || isJpeg) {
+            logoBuffer = buf;
+          }
         }
       } catch (err) {
-        // ignore
+        // ignore and fall back to local public/logo.png
       }
     }
   } catch (e) {
@@ -133,7 +146,9 @@ export async function generateInvoicePDF(order: any, locale: string = 'fr'): Pro
             const cityPostal = [billing.postalCode, billing.zipCode, billing.city].filter(Boolean).join(' ');
             customerAddress = [street, cityPostal, billing.country].filter(Boolean).join(', ').trim();
           }
-          if (shipping) {
+          if (metadata?.receptionMode === 'vault') {
+            shippingAddress = `Coffre Privé Haute Sécurité — ${metadata?.vaultLocation || 'Suisse (Genève / Zurich)'} (Stockage nominatif alloué, hors système bancaire)`;
+          } else if (shipping) {
             const shipStreet = [shipping.address1, shipping.address2, shipping.address].filter(Boolean).join(', ');
             const shipCityPostal = [shipping.postalCode, shipping.zipCode, shipping.city].filter(Boolean).join(' ');
             shippingAddress = [shipStreet, shipCityPostal, shipping.country].filter(Boolean).join(', ').trim();

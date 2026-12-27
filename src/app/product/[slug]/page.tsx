@@ -257,6 +257,24 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
                 brand: t('brand')
               }}
             />
+
+            {/* Vault Storage & Insured Delivery Highlight */}
+            <div className="mt-6 bg-[#FAF7F0] border border-[#E5D9C3] rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+              <div className="space-y-1">
+                <p className="text-xs font-bold uppercase tracking-wider text-[#9E5A1D]">
+                  Livraison assurée ou Mise en Coffre Privé
+                </p>
+                <p className="text-xs sm:text-sm text-[#4A3F2E] leading-relaxed">
+                  Au moment de la commande, choisissez entre une <strong>livraison gratuite et assurée</strong> (UE &amp; International) ou le <strong>stockage alloué en Coffres Privés Haute Sécurité</strong> (Suisse, Londres, Singapour) hors système bancaire.
+                </p>
+              </div>
+              <Link
+                href={`${localePrefix}/services/stockage-securise`}
+                className="shrink-0 text-xs font-semibold text-[#0E2036] bg-white border border-[#D4C2A0] hover:bg-[#EFE4CE] px-3.5 py-2 rounded-xl transition-colors"
+              >
+                En savoir plus →
+              </Link>
+            </div>
           </div>
 
           {/* Description & Reviews Tabs */}

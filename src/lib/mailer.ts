@@ -150,7 +150,9 @@ export async function sendClientOrderConfirmation(
     const billingName = escapeHtml(`${b.firstName || ''} ${b.lastName || ''}`.trim() || userName || C.defaultCustomer);
     const shippingName = escapeHtml(`${s.firstName || ''} ${s.lastName || ''}`.trim()) || billingName;
     const billingAddressHtml = `${escapeHtml(b.address1 || '')}<br/>${escapeHtml(b.postalCode || '')} ${escapeHtml(b.city || '')}${b.country ? `, ${escapeHtml(b.country)}` : ''}`;
-    const shippingAddressHtml = `${escapeHtml(s.address1 || '')}<br/>${escapeHtml(s.postalCode || '')} ${escapeHtml(s.city || '')}${s.country ? `, ${escapeHtml(s.country)}` : ''}`;
+    const shippingAddressHtml = metadata?.receptionMode === 'vault'
+      ? `<strong>Coffres Privés Haute Sécurité</strong><br/>${escapeHtml(metadata?.vaultLocation || 'Suisse (Genève / Zurich)')}<br/><span style="font-size: 11px; color: #78350f;">Stockage nominatif alloué &amp; assuré à 100 % — Certificat de propriété transmis dès réception du règlement.</span>`
+      : `${escapeHtml(s.address1 || '')}<br/>${escapeHtml(s.postalCode || '')} ${escapeHtml(s.city || '')}${s.country ? `, ${escapeHtml(s.country)}` : ''}`;
 
     // Payment Method mapping
     const pmKey = (order.paymentMethod as 'BANK_TRANSFER' | 'STRIPE' | 'PAYPAL') || 'BANK_TRANSFER';
@@ -372,7 +374,9 @@ export async function sendAdminOrderNotification(order: any, adminEmail: string,
     const billingName = escapeHtml(`${b.firstName || ''} ${b.lastName || ''}`.trim() || customerDetails?.name || 'Client');
     const shippingName = escapeHtml(`${s.firstName || ''} ${s.lastName || ''}`.trim()) || billingName;
     const billingAddressHtml = `${escapeHtml(b.address1 || '')}<br/>${escapeHtml(b.postalCode || '')} ${escapeHtml(b.city || '')}${b.country ? `, ${escapeHtml(b.country)}` : ''}`;
-    const shippingAddressHtml = `${escapeHtml(s.address1 || '')}<br/>${escapeHtml(s.postalCode || '')} ${escapeHtml(s.city || '')}${s.country ? `, ${escapeHtml(s.country)}` : ''}`;
+    const shippingAddressHtml = metadata?.receptionMode === 'vault'
+      ? `<strong>Coffres Privés Haute Sécurité</strong><br/>${escapeHtml(metadata?.vaultLocation || 'Suisse (Genève / Zurich)')}<br/><span style="font-size: 11px; color: #78350f;">Stockage nominatif alloué &amp; assuré à 100 % — Certificat de propriété transmis dès réception du règlement.</span>`
+      : `${escapeHtml(s.address1 || '')}<br/>${escapeHtml(s.postalCode || '')} ${escapeHtml(s.city || '')}${s.country ? `, ${escapeHtml(s.country)}` : ''}`;
 
     let paymentMethodStr = order.paymentMethod;
     if (paymentMethodStr === 'BANK_TRANSFER') paymentMethodStr = 'Virement bancaire';
