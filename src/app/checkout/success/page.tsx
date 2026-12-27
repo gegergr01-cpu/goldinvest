@@ -86,10 +86,10 @@ export default async function CheckoutSuccessPage({
       {metadata?.receptionMode === 'vault' && (
         <div className="bg-[#FAF4E8] border border-[#DEC9A4] rounded-xl p-5 mb-8">
           <h3 className="text-sm font-bold text-[#0E2036] mb-1">
-            Stockage en Coffres Privés Haute Sécurité — {metadata?.vaultLocation || 'Suisse (Genève / Zurich)'}
+            {t('vault_success_title')} — {metadata?.vaultLocation || 'Suisse (Genève / Zurich)'}
           </h3>
           <p className="text-xs text-[#5A4D38] leading-relaxed">
-            Vos métaux précieux seront alloués en votre nom propre et déposés directement dans nos coffres privés haute sécurité dès réception de votre règlement. Votre adresse de facturation a uniquement servi à l&apos;émission de votre facture nominative ; votre <strong>certificat de propriété et de stockage</strong> vous sera transmis par email sécurisé.
+            {t('vault_success_desc')}
           </p>
         </div>
       )}

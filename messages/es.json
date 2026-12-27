@@ -237,7 +237,10 @@
     "packaging_sealed_serial": "Sellado en blíster de seguridad con número de serie individual",
     "gallery_lbma_certified": "LBMA Certificado",
     "prev_image": "Imagen anterior",
-    "next_image": "Imagen siguiente"
+    "next_image": "Imagen siguiente",
+    "vault_highlight_title": "Entrega asegurada o Bóveda Privada",
+    "vault_highlight_desc": "Al finalizar la compra, elija entre entrega gratuita y asegurada (UE e Internacional) o almacenamiento asignado en Bóvedas Privadas de Alta Seguridad (Suiza, Londres, Singapur) fuera del sistema bancario.",
+    "vault_highlight_cta": "Más información →"
   },
   "Search": {
     "search_results": "Resultados de búsqueda",
@@ -435,7 +438,22 @@
     "account_holder": "Titular de cuenta:",
     "iban": "IBAN:",
     "bic": "BIC:",
-    "bank": "Banco:"
+    "bank": "Banco:",
+    "reception_mode_title": "Modo de recepción de sus metales preciosos",
+    "reception_mode_subtitle": "Elija entre entrega asegurada a domicilio o almacenamiento en bóvedas privadas de alta seguridad a su nombre.",
+    "delivery_option_title": "Entrega asegurada a domicilio",
+    "delivery_option_badge": "UE y Mundial",
+    "delivery_option_desc": "Envío discreto, sellado y 100 % asegurado con entrega contra firma.",
+    "vault_option_title": "Bóvedas Privadas de Alta Seguridad",
+    "vault_option_badge": "Almacenamiento asignado",
+    "vault_option_desc": "Custodia nominativa fuera del sistema bancario, 100 % asegurada, con certificado de propiedad.",
+    "vault_location_label": "Ubicación de bóveda preferida",
+    "vault_notice_prefix": "Almacenamiento en bóveda seleccionado:",
+    "vault_notice_body": "Su dirección a continuación solo se utiliza para emitir su factura nominativa y su certificado de propiedad (requisitos KYC). No se enviará ningún paquete a su domicilio: sus metales se asignarán a su nombre en nuestras bóvedas privadas de alta seguridad en",
+    "vault_shipping_free": "Gastos de envío: Gratis",
+    "free_label": "Gratis",
+    "vault_success_title": "Almacenamiento en Bóvedas Privadas de Alta Seguridad",
+    "vault_success_desc": "Sus metales preciosos serán asignados a su nombre y depositados directamente en nuestras bóvedas privadas de alta seguridad tras recibir el pago. Su certificado de propiedad y almacenamiento se enviará por correo seguro."
   },
   "AccountAddresses": {
     "addresses_intro": "Las siguientes direcciones se utilizarán en la página de pago por defecto.",

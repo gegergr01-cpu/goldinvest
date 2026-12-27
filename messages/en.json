@@ -237,7 +237,10 @@
     "packaging_sealed_serial": "Sealed in tamper-evident blister with unique serial number",
     "gallery_lbma_certified": "LBMA Certified",
     "prev_image": "Previous image",
-    "next_image": "Next image"
+    "next_image": "Next image",
+    "vault_highlight_title": "Insured Delivery or Private Vault Storage",
+    "vault_highlight_desc": "At checkout, choose between free insured delivery (EU & Worldwide) or allocated storage in High-Security Private Vaults (Switzerland, London, Singapore) outside the banking system.",
+    "vault_highlight_cta": "Learn more →"
   },
   "Search": {
     "search_results": "Search Results",
@@ -435,7 +438,22 @@
     "account_holder": "Account Holder:",
     "iban": "IBAN:",
     "bic": "BIC:",
-    "bank": "Bank:"
+    "bank": "Bank:",
+    "reception_mode_title": "How would you like to receive your precious metals?",
+    "reception_mode_subtitle": "Choose between insured home delivery or allocated high-security private vault storage in your name.",
+    "delivery_option_title": "Insured Home Delivery",
+    "delivery_option_badge": "EU & Worldwide",
+    "delivery_option_desc": "Discreet, sealed, 100% insured shipping with signature required upon delivery.",
+    "vault_option_title": "High-Security Private Vaults",
+    "vault_option_badge": "Allocated Storage",
+    "vault_option_desc": "Direct ownership outside the banking system, 100% insured, with nominative title certificate.",
+    "vault_location_label": "Preferred vault location",
+    "vault_notice_prefix": "Private vault storage selected:",
+    "vault_notice_body": "Your address below is only used to issue your nominative invoice and ownership certificate (KYC requirements). No parcel will be shipped to your home: your metals will be allocated in your own name and stored directly in our high-security private vaults in",
+    "vault_shipping_free": "Shipping fee: Free",
+    "free_label": "Free",
+    "vault_success_title": "High-Security Private Vault Storage",
+    "vault_success_desc": "Your precious metals will be allocated in your own name and deposited directly into our high-security private vaults upon receipt of payment. Your billing address was only used for your nominative invoice; your ownership and storage certificate will be sent via secure email."
   },
   "AccountAddresses": {
     "addresses_intro": "The following addresses will be used on the checkout page by default.",

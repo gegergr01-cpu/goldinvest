@@ -237,7 +237,10 @@
     "packaging_sealed_serial": "Biztonsági buborékcsomagolásban egyedi sorozatszámmal",
     "gallery_lbma_certified": "LBMA Hitelesített",
     "prev_image": "Előző kép",
-    "next_image": "Következő kép"
+    "next_image": "Következő kép",
+    "vault_highlight_title": "Biztosított szállítás vagy Privát Trezor",
+    "vault_highlight_desc": "A pénztárnál választhat ingyenes biztosított szállítás (EU & Nemzetközi) vagy bankrendszeren kívüli Privát Nagybiztonságú Trezorban (Svájc, London, Szingapúr) történő tárolás között.",
+    "vault_highlight_cta": "Tudjon meg többet →"
   },
   "Search": {
     "search_results": "Search Results",
@@ -445,7 +448,22 @@
     "company_optional": "Cégnév (Opcionális)",
     "your_order_title": "Az Ön rendelése",
     "place_order_btn": "Rendelés leadása és fizetés",
-    "terms_agreement": "Elolvastam és elfogadom az Általános Szerződési Feltételeket (ÁSZF)"
+    "terms_agreement": "Elolvastam és elfogadom az Általános Szerződési Feltételeket (ÁSZF)",
+    "reception_mode_title": "Nemesfémek átvételének módja",
+    "reception_mode_subtitle": "Válasszon biztosított házhozszállítás vagy névre szóló privát nagybiztonságú trezoros tárolás között.",
+    "delivery_option_title": "Biztosított házhozszállítás",
+    "delivery_option_badge": "EU & Világszerte",
+    "delivery_option_desc": "Diszkrét, lepecsételt, 100%-ban biztosított szállítás aláírással történő átvétellel.",
+    "vault_option_title": "Privát Nagybiztonságú Trezorok",
+    "vault_option_badge": "Allokált tárolás",
+    "vault_option_desc": "Bankrendszeren kívüli névre szóló őrzés, 100%-ban biztosítva, tulajdoni tanúsítvánnyal.",
+    "vault_location_label": "Választott trezor helyszín",
+    "vault_notice_prefix": "Trezoros tárolás kiválasztva:",
+    "vault_notice_body": "Az alábbi cím kizárólag a névre szóló számla és a tulajdoni tanúsítvány kiállításához szükséges (KYC). Csomagot nem küldünk a lakcímére: nemesfémeit közvetlenül az Ön nevére allokáljuk és helyezzük el privát nagybiztonságú trezorainkban itt:",
+    "vault_shipping_free": "Szállítási díj: Ingyenes",
+    "free_label": "Ingyenes",
+    "vault_success_title": "Tárolás Privát Nagybiztonságú Trezorokban",
+    "vault_success_desc": "Nemesfémeit a fizetés beérkezése után közvetlenül az Ön nevére allokáljuk és elhelyezzük privát nagybiztonságú trezorainkban. A tulajdoni és tárolási tanúsítványt biztonságos e-mailben küldjük el."
   },
   "AccountAddresses": {
     "addresses_intro": "The following addresses will be used on the checkout page by default.",

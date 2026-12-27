@@ -237,7 +237,10 @@
     "packaging_sealed_serial": "Scellé sous blister sécurisé avec numéro de série individuel",
     "gallery_lbma_certified": "Certifié LBMA",
     "prev_image": "Image précédente",
-    "next_image": "Image suivante"
+    "next_image": "Image suivante",
+    "vault_highlight_title": "Livraison assurée ou Mise en Coffre Privé",
+    "vault_highlight_desc": "Au moment de la commande, choisissez entre une livraison gratuite et assurée (UE & International) ou le stockage alloué en Coffres Privés Haute Sécurité (Suisse, Londres, Singapour) hors système bancaire.",
+    "vault_highlight_cta": "En savoir plus →"
   },
   "Search": {
     "search_results": "Résultats de recherche",
@@ -435,7 +438,22 @@
     "account_holder": "Titulaire :",
     "iban": "IBAN :",
     "bic": "BIC :",
-    "bank": "Banque :"
+    "bank": "Banque :",
+    "reception_mode_title": "Mode de réception de vos métaux précieux",
+    "reception_mode_subtitle": "Choisissez entre une livraison assurée à votre adresse ou une mise en coffre sécurisé à votre nom.",
+    "delivery_option_title": "Livraison assurée à domicile",
+    "delivery_option_badge": "UE & Monde",
+    "delivery_option_desc": "Expédition discrète, scellée et 100 % assurée jusqu'à remise contre signature.",
+    "vault_option_title": "Coffres Privés Haute Sécurité",
+    "vault_option_badge": "Stockage alloué",
+    "vault_option_desc": "Garde nominative hors système bancaire, 100 % assurée, avec certificat de propriété.",
+    "vault_location_label": "Site de stockage souhaité",
+    "vault_notice_prefix": "Mise en coffre sélectionnée :",
+    "vault_notice_body": "Votre adresse ci-dessous est uniquement utilisée pour l'établissement de votre facture nominative et de votre certificat de propriété (obligations KYC). Aucun colis ne sera expédié à votre domicile : vos métaux seront alloués en votre nom propre et déposés directement dans nos coffres privés haute sécurité à",
+    "vault_shipping_free": "Frais de livraison : Gratuit",
+    "free_label": "Gratuit",
+    "vault_success_title": "Stockage en Coffres Privés Haute Sécurité",
+    "vault_success_desc": "Vos métaux précieux seront alloués en votre nom propre et déposés directement dans nos coffres privés haute sécurité dès réception de votre règlement. Votre adresse de facturation a uniquement servi à l'émission de votre facture nominative ; votre certificat de propriété et de stockage vous sera transmis par email sécurisé."
   },
   "AccountAddresses": {
     "addresses_intro": "Les adresses suivantes seront utilisées par défaut sur la page de paiement.",

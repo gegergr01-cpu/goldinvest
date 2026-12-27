@@ -237,7 +237,10 @@
     "packaging_sealed_serial": "Forseglet i sikkerhedsblister med individuelt serienummer",
     "gallery_lbma_certified": "LBMA Certificeret",
     "prev_image": "Forrige billede",
-    "next_image": "Næste billede"
+    "next_image": "Næste billede",
+    "vault_highlight_title": "Forsikret levering eller Privat Boks",
+    "vault_highlight_desc": "Ved checkout kan du vælge mellem gratis forsikret levering (EU & International) eller allokeret opbevaring i Private Højsikkerhedsbokse (Schweiz, London, Singapore) uden for banksystemet.",
+    "vault_highlight_cta": "Læs mere →"
   },
   "Search": {
     "search_results": "Search Results",
@@ -435,7 +438,22 @@
     "account_holder": "Account Holder:",
     "iban": "IBAN:",
     "bic": "BIC:",
-    "bank": "Bank:"
+    "bank": "Bank:",
+    "reception_mode_title": "Hvordan ønsker du at modtage dine ædelmetaller?",
+    "reception_mode_subtitle": "Vælg mellem forsikret hjemmelevering eller allokeret opbevaring i private højsikkerhedsbokse i dit navn.",
+    "delivery_option_title": "Forsikret hjemmelevering",
+    "delivery_option_badge": "EU & Verden",
+    "delivery_option_desc": "Diskret, forseglet og 100% forsikret forsendelse med krav om underskrift.",
+    "vault_option_title": "Private Højsikkerhedsbokse",
+    "vault_option_badge": "Allokeret opbevaring",
+    "vault_option_desc": "Direkte ejerskab uden for banksystemet, 100% forsikret, med ejerskabscertifikat.",
+    "vault_location_label": "Ønsket boks-lokation",
+    "vault_notice_prefix": "Boksopbevaring valgt:",
+    "vault_notice_body": "Din adresse nedenfor bruges kun til udstedelse af din faktura og dit ejerskabscertifikat (KYC). Der sendes ingen pakke til din adresse: dine metaller allokeres i dit eget navn i vores private højsikkerhedsbokse i",
+    "vault_shipping_free": "Fragt: Gratis",
+    "free_label": "Gratis",
+    "vault_success_title": "Opbevaring i Private Højsikkerhedsbokse",
+    "vault_success_desc": "Dine ædelmetaller allokeres i dit eget navn og deponeres direkte i vores private højsikkerhedsbokse ved modtagelse af betaling. Dit ejerskabs- og opbevaringscertifikat sendes via sikker e-mail."
   },
   "AccountAddresses": {
     "addresses_intro": "The following addresses will be used on the checkout page by default.",

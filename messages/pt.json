@@ -237,7 +237,10 @@
     "packaging_sealed_serial": "Selado em blister de segurança com número de série individual",
     "gallery_lbma_certified": "LBMA Certificado",
     "prev_image": "Imagem anterior",
-    "next_image": "Próxima imagem"
+    "next_image": "Próxima imagem",
+    "vault_highlight_title": "Entrega segura ou Cofre Privado",
+    "vault_highlight_desc": "No checkout, escolha entre entrega gratuita e segura (UE e Internacional) ou guarda alocada em Cofres Privados de Alta Segurança (Suíça, Londres, Singapura) fora do sistema bancário.",
+    "vault_highlight_cta": "Saber mais →"
   },
   "Search": {
     "search_results": "Search Results",
@@ -435,7 +438,22 @@
     "account_holder": "Account Holder:",
     "iban": "IBAN:",
     "bic": "BIC:",
-    "bank": "Bank:"
+    "bank": "Bank:",
+    "reception_mode_title": "Modo de receção dos seus metais preciosos",
+    "reception_mode_subtitle": "Escolha entre entrega segura ao domicílio ou guarda em cofres privados de alta segurança em seu nome.",
+    "delivery_option_title": "Entrega segura ao domicílio",
+    "delivery_option_badge": "UE e Mundial",
+    "delivery_option_desc": "Envio discreto, selado e 100% seguro com entrega contra assinatura.",
+    "vault_option_title": "Cofres Privados de Alta Segurança",
+    "vault_option_badge": "Guarda alocada",
+    "vault_option_desc": "Custódia nominativa fora do sistema bancário, 100% segurada, com certificado de propriedade.",
+    "vault_location_label": "Localização de cofre preferida",
+    "vault_notice_prefix": "Guarda em cofre selecionada:",
+    "vault_notice_body": "A sua morada abaixo é utilizada apenas para emitir a sua fatura nominativa e o seu certificado de propriedade (requisitos KYC). Nenhuma encomenda será enviada para a sua casa: os seus metais serão alocados em seu nome nos nossos cofres privados de alta segurança em",
+    "vault_shipping_free": "Custos de envio: Grátis",
+    "free_label": "Grátis",
+    "vault_success_title": "Guarda em Cofres Privados de Alta Segurança",
+    "vault_success_desc": "Os seus metais preciosos serão alocados em seu nome e depositados diretamente nos nossos cofres privados de alta segurança após receção do pagamento. O certificado de propriedade e guarda será enviado por email seguro."
   },
   "AccountAddresses": {
     "addresses_intro": "The following addresses will be used on the checkout page by default.",

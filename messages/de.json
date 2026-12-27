@@ -237,7 +237,10 @@
     "packaging_sealed_serial": "Versiegelt im Sicherheitsblister mit individueller Seriennummer",
     "gallery_lbma_certified": "LBMA-zertifiziert",
     "prev_image": "Vorheriges Bild",
-    "next_image": "Nächstes Bild"
+    "next_image": "Nächstes Bild",
+    "vault_highlight_title": "Versicherte Lieferung oder privater Tresor",
+    "vault_highlight_desc": "Wählen Sie an der Kasse zwischen kostenloser versicherter Lieferung (EU & Weltweit) oder zugewiesener Lagerung in privaten Hochsicherheitstresoren (Schweiz, London, Singapur) außerhalb des Bankensystems.",
+    "vault_highlight_cta": "Mehr erfahren →"
   },
   "Search": {
     "search_results": "Suchergebnisse",
@@ -435,7 +438,22 @@
     "account_holder": "Kontoinhaber:",
     "iban": "IBAN:",
     "bic": "BIC:",
-    "bank": "Bank:"
+    "bank": "Bank:",
+    "reception_mode_title": "Empfangsart Ihrer Edelmetalle",
+    "reception_mode_subtitle": "Wählen Sie zwischen versicherter Hauslieferung oder hochsicherer privater Tresorlagerung in Ihrem Namen.",
+    "delivery_option_title": "Versicherte Hauslieferung",
+    "delivery_option_badge": "EU & Weltweit",
+    "delivery_option_desc": "Diskreter, versiegelter und 100 % versicherter Versand gegen Unterschrift.",
+    "vault_option_title": "Private Hochsicherheitstresore",
+    "vault_option_badge": "Zugewiesene Lagerung",
+    "vault_option_desc": "Direktes Eigentum außerhalb des Bankensystems, 100 % versichert, mit Eigentumszertifikat.",
+    "vault_location_label": "Gewünschter Tresorstandort",
+    "vault_notice_prefix": "Tresorlagerung ausgewählt:",
+    "vault_notice_body": "Ihre untenstehende Adresse dient ausschließlich der Ausstellung Ihrer Namensrechnung und Ihres Eigentumszertifikats (KYC). Es wird kein Paket an Ihre Adresse versandt: Ihre Edelmetalle werden direkt auf Ihren Namen in unseren privaten Hochsicherheitstresoren eingelagert in",
+    "vault_shipping_free": "Versandkosten: Kostenlos",
+    "free_label": "Kostenlos",
+    "vault_success_title": "Lagerung in privaten Hochsicherheitstresoren",
+    "vault_success_desc": "Ihre Edelmetalle werden nach Zahlungseingang auf Ihren Namen zugewiesen und direkt in unseren privaten Hochsicherheitstresoren eingelagert. Ihr Eigentums- und Lagerzertifikat wird Ihnen per sicherer E-Mail zugesandt."
   },
   "AccountAddresses": {
     "addresses_intro": "Die folgenden Adressen werden standardmäßig auf der Checkout-Seite verwendet.",

@@ -237,7 +237,10 @@
     "packaging_sealed_serial": "Verzegeld in veiligheidsblister met individueel serienummer",
     "gallery_lbma_certified": "LBMA Gecertificeerd",
     "prev_image": "Vorige afbeelding",
-    "next_image": "Volgende afbeelding"
+    "next_image": "Volgende afbeelding",
+    "vault_highlight_title": "Verzekerde levering of Particuliere Kluis",
+    "vault_highlight_desc": "Kies bij het afrekenen tussen gratis verzekerde levering (EU & Wereldwijd) of toegewezen opslag in Particuliere Hoogbeveiligde Kluizen (Zwitserland, Londen, Singapore) buiten het banksysteem.",
+    "vault_highlight_cta": "Meer informatie →"
   },
   "Search": {
     "search_results": "Search Results",
@@ -435,7 +438,22 @@
     "account_holder": "Account Holder:",
     "iban": "IBAN:",
     "bic": "BIC:",
-    "bank": "Bank:"
+    "bank": "Bank:",
+    "reception_mode_title": "Ontvangstwijze van uw edelmetalen",
+    "reception_mode_subtitle": "Kies tussen verzekerde thuisbezorging of toegewezen opslag in particuliere hoogbeveiligde kluizen op uw naam.",
+    "delivery_option_title": "Verzekerde thuisbezorging",
+    "delivery_option_badge": "EU & Wereldwijd",
+    "delivery_option_desc": "Discrete, verzegelde en 100% verzekerde verzending met handtekening voor ontvangst.",
+    "vault_option_title": "Particuliere Hoogbeveiligde Kluizen",
+    "vault_option_badge": "Toegewezen opslag",
+    "vault_option_desc": "Nominatieve bewaring buiten het banksysteem, 100% verzekerd, met eigendomscertificaat.",
+    "vault_location_label": "Gewenste kluislocatie",
+    "vault_notice_prefix": "Kluisopslag geselecteerd:",
+    "vault_notice_body": "Uw onderstaande adres wordt uitsluitend gebruikt voor uw factuur op naam en uw eigendomscertificaat (KYC). Er wordt geen pakket naar uw huis verzonden: uw edelmetalen worden op uw naam opgeslagen in onze particuliere hoogbeveiligde kluizen in",
+    "vault_shipping_free": "Verzendkosten: Gratis",
+    "free_label": "Gratis",
+    "vault_success_title": "Opslag in Particuliere Hoogbeveiligde Kluizen",
+    "vault_success_desc": "Uw edelmetalen worden na ontvangst van betaling op uw naam toegewezen en direct opgeslagen in onze particuliere hoogbeveiligde kluizen. Uw eigendoms- en opslagcertificaat wordt per beveiligde e-mail verzonden."
   },
   "AccountAddresses": {
     "addresses_intro": "The following addresses will be used on the checkout page by default.",

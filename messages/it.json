@@ -237,7 +237,10 @@
     "packaging_sealed_serial": "Sigillato in blister di sicurezza con numero di serie individuale",
     "gallery_lbma_certified": "LBMA Certificato",
     "prev_image": "Immagine precedente",
-    "next_image": "Immagine successiva"
+    "next_image": "Immagine successiva",
+    "vault_highlight_title": "Consegna assicurata o Caveau Privato",
+    "vault_highlight_desc": "Al checkout, scegli tra consegna gratuita e assicurata (UE e Internazionale) o custodia allocata in Caveau Privati ad Alta Sicurezza (Svizzera, Londra, Singapore) fuori dal sistema bancario.",
+    "vault_highlight_cta": "Scopri di più →"
   },
   "Search": {
     "search_results": "Search Results",
@@ -435,7 +438,22 @@
     "account_holder": "Account Holder:",
     "iban": "IBAN:",
     "bic": "BIC:",
-    "bank": "Bank:"
+    "bank": "Bank:",
+    "reception_mode_title": "Modalità di ricezione dei metalli preziosi",
+    "reception_mode_subtitle": "Scegli tra consegna assicurata a domicilio o custodia in caveau privati ad alta sicurezza a tuo nome.",
+    "delivery_option_title": "Consegna assicurata a domicilio",
+    "delivery_option_badge": "UE e Mondo",
+    "delivery_option_desc": "Spedizione discreta, sigillata e assicurata al 100% con firma alla consegna.",
+    "vault_option_title": "Caveau Privati ad Alta Sicurezza",
+    "vault_option_badge": "Custodia allocata",
+    "vault_option_desc": "Custodia nominativa fuori dal sistema bancario, assicurata al 100%, con certificato di proprietà.",
+    "vault_location_label": "Sede del caveau preferita",
+    "vault_notice_prefix": "Custodia in caveau selezionata:",
+    "vault_notice_body": "Il tuo indirizzo sottostante serve esclusivamente per emettere la fattura nominativa e il certificato di proprietà (obblighi KYC). Nessun pacco sarà spedito a casa tua: i tuoi metalli saranno allocati a tuo nome nei nostri caveau privati ad alta sicurezza a",
+    "vault_shipping_free": "Spese di spedizione: Gratis",
+    "free_label": "Gratis",
+    "vault_success_title": "Custodia in Caveau Privati ad Alta Sicurezza",
+    "vault_success_desc": "I tuoi metalli preziosi saranno allocati a tuo nome e depositati direttamente nei nostri caveau privati ad alta sicurezza al ricevimento del pagamento. Il certificato di proprietà e custodia sarà inviato tramite email sicura."
   },
   "AccountAddresses": {
     "addresses_intro": "The following addresses will be used on the checkout page by default.",
