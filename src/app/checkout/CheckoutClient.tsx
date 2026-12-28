@@ -274,9 +274,9 @@ export default function CheckoutClient({ settings, zones }: CheckoutClientProps)
                     : 'border-[#E8DFCE] bg-white/60 hover:border-[#D4C2A0]'
                   }`}
               >
-                <div className="flex items-center justify-between mb-1">
-                  <span className="font-bold text-sm text-[#0E2036]">{t('delivery_option_title')}</span>
-                  <span className="text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">{t('delivery_option_badge')}</span>
+                <div className="mb-1.5">
+                  <span className="inline-block text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full mb-1.5">{t('delivery_option_badge')}</span>
+                  <span className="block font-bold text-sm text-[#0E2036]">{t('delivery_option_title')}</span>
                 </div>
                 <p className="text-xs text-[#6E685F]">
                   {t('delivery_option_desc')}
@@ -294,9 +294,9 @@ export default function CheckoutClient({ settings, zones }: CheckoutClientProps)
                     : 'border-[#E8DFCE] bg-white/60 hover:border-[#D4C2A0]'
                   }`}
               >
-                <div className="flex items-center justify-between mb-1">
-                  <span className="font-bold text-sm text-[#0E2036]">{t('vault_option_title')}</span>
-                  <span className="text-[11px] font-semibold text-[#9E5A1D] bg-[#F7ECDA] px-2 py-0.5 rounded-full">{t('vault_option_badge')}</span>
+                <div className="mb-1.5">
+                  <span className="inline-block text-[11px] font-semibold text-[#9E5A1D] bg-[#F7ECDA] px-2.5 py-0.5 rounded-full mb-1.5">{t('vault_option_badge')}</span>
+                  <span className="block font-bold text-sm text-[#0E2036]">{t('vault_option_title')}</span>
                 </div>
                 <p className="text-xs text-[#6E685F]">
                   {t('vault_option_desc')}
@@ -360,76 +360,6 @@ export default function CheckoutClient({ settings, zones }: CheckoutClientProps)
               </button>
             </div>
           )}
-
-          {/* Mode de réception : Livraison vs Coffres Privés Haute Sécurité */}
-          <div className="bg-[#FAF7F0] border border-[#E5D9C3] rounded-xl p-5 space-y-4">
-            <div>
-              <h2 className="text-base font-bold text-[#0E2036]">{t('reception_mode_title')}</h2>
-              <p className="text-xs text-[#6E685F] mt-0.5">
-                {t('reception_mode_subtitle')}
-              </p>
-            </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <button
-                type="button"
-                onClick={() => setReceptionMode('delivery')}
-                className={`text-left p-4 rounded-xl border-2 transition-all cursor-pointer ${receptionMode === 'delivery'
-                    ? 'border-[#C8732A] bg-white shadow-sm'
-                    : 'border-[#E8DFCE] bg-white/60 hover:border-[#D4C2A0]'
-                  }`}
-              >
-                <div className="flex items-center justify-between mb-1">
-                  <span className="font-bold text-sm text-[#0E2036]">{t('delivery_option_title')}</span>
-                  <span className="text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">{t('delivery_option_badge')}</span>
-                </div>
-                <p className="text-xs text-[#6E685F]">
-                  {t('delivery_option_desc')}
-                </p>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => {
-                  setReceptionMode('vault');
-                  setShipToDifferentAddress(false);
-                }}
-                className={`text-left p-4 rounded-xl border-2 transition-all cursor-pointer ${receptionMode === 'vault'
-                    ? 'border-[#C8732A] bg-white shadow-sm'
-                    : 'border-[#E8DFCE] bg-white/60 hover:border-[#D4C2A0]'
-                  }`}
-              >
-                <div className="flex items-center justify-between mb-1">
-                  <span className="font-bold text-sm text-[#0E2036]">{t('vault_option_title')}</span>
-                  <span className="text-[11px] font-semibold text-[#9E5A1D] bg-[#F7ECDA] px-2 py-0.5 rounded-full">{t('vault_option_badge')}</span>
-                </div>
-                <p className="text-xs text-[#6E685F]">
-                  {t('vault_option_desc')}
-                </p>
-              </button>
-            </div>
-
-            {receptionMode === 'vault' && (
-              <div className="bg-white border border-[#DEC9A4] rounded-xl p-4 space-y-3">
-                <div>
-                  <label className="block text-xs font-semibold text-[#0E2036] mb-1.5">
-                    {t('vault_location_label')}
-                  </label>
-                  <select
-                    value={vaultLocation}
-                    onChange={(e) => setVaultLocation(e.target.value)}
-                    className="w-full px-3 py-2 border border-[#D4C2A0] bg-[#FCF9F2] rounded-lg text-sm text-[#0E2036] focus:ring-[#C8732A] focus:border-[#C8732A]"
-                  >
-                    <option value="Suisse (Genève / Zurich)">Suisse (Genève / Zurich)</option>
-                    <option value="Londres (Royaume-Uni)">Londres (Royaume-Uni)</option>
-                    <option value="Singapour">Singapour</option>
-                  </select>
-                </div>
-                <div className="text-xs text-[#5A4D38] bg-[#FAF4E8] border border-[#E8D8BC] rounded-lg p-3 leading-relaxed">
-                  <strong>{t('vault_notice_prefix')}</strong> {t('vault_notice_body')} <strong>{vaultLocation}</strong>.
-                </div>
-              </div>
-            )}
-          </div>
 
           <div className="bg-gray-50 p-4 rounded text-sm text-gray-700">
             {t('already_customer')} <Link href="/login" className="text-orange-700 hover:underline font-medium">{t('click_to_login')}</Link>
